@@ -59,6 +59,12 @@ namespace Peach.Core.Dom.Actions
 			}
 			catch (CrackingFailure cex)
 			{
+				if (startPos == endPos && pub.NoReadException)
+				{
+					endPos = pub.Position;
+					return;
+				}
+
 				endPos = pub.Length;
 
 				var ex = startPos == endPos

@@ -26,6 +26,7 @@ namespace Peach.Core.Publishers
 
 		public int Timeout { get; set; }
 		public bool NoWriteException { get; set; }
+		//public bool NoReadException { get; set; }
 
 		protected int _sendTimeout = -1;
 		protected int _sendLen = 0;
