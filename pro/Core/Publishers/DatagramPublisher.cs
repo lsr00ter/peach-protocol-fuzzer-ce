@@ -42,7 +42,7 @@ namespace Peach.Pro.Core.Publishers
 		/// This property can be set through publisher parameters, or via
 		/// SetProperty and GetProperty.
 		/// </remarks>
-		//public bool NoReadException { get; set; }
+		public bool NoReadException { get; set; }
 
 		const int MaxBufSize = 65000;
 

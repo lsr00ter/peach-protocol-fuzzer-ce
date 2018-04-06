@@ -101,8 +101,6 @@ namespace Peach.Core
 
 		#endregion
 
-		public bool NoReadException { get; set; }
-
 		#region Properties
 
 		/// <summary>
@@ -347,7 +345,6 @@ namespace Peach.Core
 
 		protected Publisher(Dictionary<string, Variant> args)
 		{
-			NoReadException = false;
 			ParameterParser.Parse(this, args);
 		}
 
@@ -869,39 +866,6 @@ namespace Peach.Core
 				catch
 				{
 					throw new SoftException("Can't convert to ushort, 'value' is an unsupported type.");
-				}
-			}
-
-			return ret;
-		}
-
-		protected int IntFromVariant(Variant value)
-		{
-			int ret = 0;
-
-			if (value.GetVariantType() == Variant.VariantType.BitStream)
-			{
-				var bs = (BitwiseStream)value;
-				bs.SeekBits(0, SeekOrigin.Begin);
-				ulong bits;
-				int len = bs.ReadBits(out bits, 16);
-				ret = Endian.Little.GetInt32(bits, len);
-			}
-			else if (value.GetVariantType() == Variant.VariantType.ByteString)
-			{
-				byte[] buf = (byte[])value;
-				int len = Math.Min(buf.Length * 8, 16);
-				ret = Endian.Little.GetInt32(buf, len);
-			}
-			else
-			{
-				try
-				{
-					ret = int.Parse((string)value);
-				}
-				catch
-				{
-					throw new SoftException("Can't convert to int, 'value' is an unsupported type.");
 				}
 			}
 

@@ -38,6 +38,7 @@ namespace Peach.Pro.Core.Publishers
 	[Parameter("Timeout", typeof(int), "How many milliseconds to wait when receiving data (default 3000)", "3000")]
 	[Parameter("SendTimeout", typeof(int), "How many milliseconds to wait when sending data (default infinite)", "-1")]
 	[Parameter("ConnectTimeout", typeof(int), "Max milliseconds to wait for connection (default 10000)", "10000")]
+	[Parameter("ReadAvailableMode", typeof(bool), "During input operation wait 'Timeout' ms for first byte, then continue reading till end of available data (default false)", "false")]
 	public class TcpClientPublisher : TcpPublisher
 	{
 		private static NLog.Logger logger = LogManager.GetCurrentClassLogger();

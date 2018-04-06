@@ -26,7 +26,12 @@ namespace Peach.Core.Publishers
 
 		public int Timeout { get; set; }
 		public bool NoWriteException { get; set; }
-		//public bool NoReadException { get; set; }
+
+		/// <summary>
+		/// Special mode in which Input will wait for a single byte with Timeout timeout,
+		/// but keep reading any available data after that till a timeout of 250 ms
+		/// </summary>
+		public bool ReadAvailableMode { get; set; }
 
 		protected int _sendTimeout = -1;
 		protected int _sendLen = 0;
@@ -281,6 +286,9 @@ namespace Peach.Core.Publishers
 			// Also, ensure the read timeout is reset on every input action.
 			_timeout = false;
 			WantBytes(1);
+
+			if (ReadAvailableMode || !_timeout)
+				ReadAllAvailable();
 		}
 
 		protected override void OnOutput(BitwiseStream data)
@@ -388,6 +396,41 @@ namespace Peach.Core.Publishers
 						return;
 					}
 				}
+
+				Thread.Sleep(10);
+			}
+		}
+
+		/// <summary>
+		/// Continue reading data until no data is received for 150 ms
+		/// </summary>
+		public void ReadAllAvailable()
+		{
+			var timeout = 150;
+			var start = DateTime.Now;
+			var currentLength = _buffer.Length;
+
+			// Wait up to Timeout milliseconds to see if count bytes become available
+			while (true)
+			{
+				lock (_clientLock)
+				{
+					// If the connection has been closed, we are not going to get anymore bytes.
+					if (_client == null)
+						return;
+				}
+
+				lock (_bufferLock)
+				{
+					if (_buffer.Length > currentLength)
+					{
+						currentLength = _buffer.Length;
+						start = DateTime.Now;
+					}
+				}
+
+				if ((DateTime.Now - start).TotalMilliseconds >= timeout)
+					return;
 
 				Thread.Sleep(10);
 			}

@@ -130,52 +130,9 @@ namespace Peach.Pro.Core.Publishers
 				case "NoWriteException":
 					_SetNoWriteException(value);
 					return;
-
-				case "Timeout":
-					var newTimeout = IntFromVariant(value);
-					Logger.Debug("Changing Timeout from {0} to {1}.\n", Timeout, newTimeout);
-
-					Timeout = newTimeout;
-					return;
-
-				case "NoReadException":
-					_SetNoReadException(value);
-					return;
 			}
 
 			base.OnSetProperty(property, value);
-		}
-
-		void _SetNoReadException(Variant value)
-		{
-			string val;
-
-			if (value.GetVariantType() == Variant.VariantType.BitStream)
-			{
-				var rdr = new BitReader((BitwiseStream)value, true)
-				{
-					BaseStream = { Position = 0 }
-				};
-
-				val = rdr.ReadString(Encoding.UTF8);
-			}
-			else if (value.GetVariantType() == Variant.VariantType.ByteString)
-			{
-				val = Encoding.UTF8.GetString((byte[])value);
-			}
-			else
-			{
-				try
-				{
-					val = (string)value;
-				}
-				catch
-				{
-					throw new SoftException("Can't set NoReadException, 'value' is an unsupported type.");
-				}
-			}
-
-			NoReadException = val.ToLower() == "true";
 		}
 
 		void _SetNoWriteException(Variant value)
