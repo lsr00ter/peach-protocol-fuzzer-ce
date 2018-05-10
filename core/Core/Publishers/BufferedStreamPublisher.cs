@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Net.Sockets;
 using System.Threading;
@@ -26,6 +27,7 @@ namespace Peach.Core.Publishers
 
 		public int Timeout { get; set; }
 		public bool NoWriteException { get; set; }
+		public int ReadAvailableTimeout { get; set; }
 
 		/// <summary>
 		/// Special mode in which Input will wait for a single byte with Timeout timeout,
@@ -370,7 +372,7 @@ namespace Peach.Core.Publishers
 			//	Logger.Debug("WantBytes({0}): Available: {1}", count, _buffer.Length - _buffer.Position);
 			//}
 
-			DateTime start = DateTime.Now;
+			var sw = Stopwatch.StartNew();
 
 			// Wait up to Timeout milliseconds to see if count bytes become available
 			while (true)
@@ -389,7 +391,7 @@ namespace Peach.Core.Publishers
 					if ((_buffer.Length - _buffer.Position) >= count || _timeout)
 						return;
 
-					if ((DateTime.Now - start) >= TimeSpan.FromMilliseconds(Timeout))
+					if (sw.ElapsedMilliseconds > Timeout)
 					{
 						Logger.Debug("WantBytes({0}): Timeout waiting for data.  Timeout is {1} ms", count, Timeout);
 						_timeout = true;
@@ -406,9 +408,9 @@ namespace Peach.Core.Publishers
 		/// </summary>
 		public void ReadAllAvailable()
 		{
-			var timeout = 150;
-			var start = DateTime.Now;
+			var timeout = ReadAvailableTimeout;
 			var currentLength = _buffer.Length;
+			var sw = Stopwatch.StartNew();
 
 			// Wait up to Timeout milliseconds to see if count bytes become available
 			while (true)
@@ -425,11 +427,11 @@ namespace Peach.Core.Publishers
 					if (_buffer.Length > currentLength)
 					{
 						currentLength = _buffer.Length;
-						start = DateTime.Now;
+						sw.Restart();
 					}
 				}
 
-				if ((DateTime.Now - start).TotalMilliseconds >= timeout)
+				if (sw.ElapsedMilliseconds >= timeout)
 					return;
 
 				Thread.Sleep(10);
