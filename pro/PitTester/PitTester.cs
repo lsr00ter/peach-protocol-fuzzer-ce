@@ -466,9 +466,9 @@ namespace Peach.Pro.PitTester
 
 		public static void VerifyDataSets(string pitLibraryPath, string pitTestPath)
 		{
-			var testData = TestData.Parse(pitTestPath);
 			if (!File.Exists(pitTestPath))
 				throw new FileNotFoundException("Invalid PitTestPath", pitTestPath);
+			var testData = TestData.Parse(pitTestPath);
 
 			var cleanme = new List<IDisposable>();
 			var pitFile = Path.Combine(pitLibraryPath, testData.Pit);
