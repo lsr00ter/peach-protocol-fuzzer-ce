@@ -260,7 +260,7 @@ namespace Peach.Pro.PitTester
 
 				test.agents.Clear();
 
-				TestData.Test data = null; //testData.Tests.FirstOrDefault(t => t.Name == test.Name);
+				TestData.Test data = null;
 				if (testData.Tests[testIndex].Name != test.Name)
 				{
 					continue;
@@ -307,7 +307,7 @@ namespace Peach.Pro.PitTester
 			}
 
 			if(!foundMatchingPitTest)
-				throw new PeachException("Error, no test definition found for pit test.");
+				throw new PeachException("Error, no test definition found for pit test named '{0}'.".Fmt(testData.Tests[testIndex].Name));
 
 			// See #214
 			// If there are is any action that has more than one data set
@@ -344,7 +344,7 @@ namespace Peach.Pro.PitTester
 			if (seed.HasValue)
 				config.randomSeed = seed.Value;
 
-			var q = testData.Tests[testIndex]; //testData.Tests.First(i => i.Name == config.runName);
+			var q = testData.Tests[testIndex];
 			if (!string.IsNullOrEmpty(q.Seed))
 			{
 				uint s;
@@ -545,7 +545,7 @@ namespace Peach.Pro.PitTester
 					TestData.Test testTest = null;
 					if (pitTest.Name == test.Name)
 					{
-						testTest = pitTest; // testData.Tests.FirstOrDefault(t => t.Name == test.Name);
+						testTest = pitTest;
 					}
 
 					foreach (var state in test.stateModel.states)
