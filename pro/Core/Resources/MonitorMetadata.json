@@ -3,6 +3,7 @@
     {
       "Name": "Fault Detection",
       "Items": [
+        "CanTiming",
         "CrashReporter",
         "CrashWrangler",
         "Gdb",
@@ -46,6 +47,7 @@
         "ApcPower",
         "ButtonClicker",
         "CanaKitRelay",
+        "CanSendFrame",
         "CleanupFolder",
         "CleanupRegistry",
         "IpPower9258",
