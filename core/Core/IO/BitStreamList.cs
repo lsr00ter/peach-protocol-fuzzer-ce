@@ -359,6 +359,9 @@ namespace Peach.Core.IO
 
 		public override int Read(byte[] buffer, int offset, int count)
 		{
+			try
+			{
+
 			if (offset < 0)
 				throw new ArgumentOutOfRangeException("offset");
 
@@ -434,6 +437,12 @@ namespace Peach.Core.IO
 			PositionBits -= bits;
 
 			return count - needed;
+			}
+			catch (Exception e)
+			{
+				Console.WriteLine(e);
+				throw;
+			}
 		}
 
 		public override long Seek(long offset, SeekOrigin origin)
