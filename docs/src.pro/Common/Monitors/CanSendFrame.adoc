@@ -92,7 +92,7 @@ endif::peachug[]
 
 ifndef::peachug[]
 
-.Remove contents of a folder +
+.Send CAN Frame Every 500 ms +
 
 ==============================
 This parameter example is from a setup that uses the CAN Send Frame monitor 
