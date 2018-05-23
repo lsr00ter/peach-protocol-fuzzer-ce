@@ -227,6 +227,33 @@
         ]
       }
     ],
+    "CanThreshold": [
+      {
+        "Name": "Interface Parameters",
+        "Items": [
+          "CanDriver",
+          "CanChannel",
+          "CanBitrate"
+        ]
+      },
+      {
+        "Name": "Core Parameters",
+        "Items": [
+          "Id",
+          "SignalOffset",
+          "SignalSize",
+          "SignalType",
+          "Expression"
+        ]
+      },
+      {
+        "Name": "When To Trigger",
+        "Items": [
+          "When",
+          "StartOnCall"
+        ]
+      }
+    ],
     "CanTiming": [
       {
         "Name": "Interface Parameters",
