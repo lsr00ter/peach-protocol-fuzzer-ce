@@ -19,19 +19,21 @@ CanDriver:: Driver to use. Defaults to 'Vector XL'.
 CanChannel:: Channel number
 CanBitrate:: Set the bitrate for CAN packet reception (default 500,000)
 Id:: CAN Frame ID field in hex to expect
+SignalEndian:: Endianness of signal (if needed). Defaults to `little`.  Options are `little` or `big`.
 SignalOffset:: Bit offset to signal start
 SignalSize:: Length of signal field in bits
 SignalType::
 Data type of signal. 
 This is used to convert signal data into a usable type in the python threshold expression.
 +
-[options="header",halign="center"]
+[cols="1,2" options="header",halign="center"]
 |==========================================================
-|Signal Types
-|Int
-|Long
-|String
-|Binary
+|Signal Types | 
+|Int          | SignalSize can be any value 32 or lower
+|Float        | SignalSize must be 32 or 64
+|Long         | SignalSize between 33 and 64
+|String       | Interpreted as UTF-8
+|Binary       | SignalSize must be factor of 8
 |==========================================================
 
 Expression::
@@ -47,9 +49,9 @@ The Python expressions have access to the following local variables:
 [cols="1,2" options="header",halign="center"]
 |==========================================================
 |Local Variables | Description
-|id            | CAN Frame ID as a python int
-|logger        | Logging interface output stored in debug.log in run folder and test output. logger.Debug(msg)
-|signal        | Signal value decoded based on provided type
+|id              | CAN Frame ID as a python int
+|logger          | Logging interface output stored in debug.log in run folder and test output. logger.Debug(msg)
+|signal          | Signal value decoded based on provided type
 |==========================================================
 
 _Optional:_
@@ -73,6 +75,7 @@ to fault if a signal in the CAN frame with id 0x7DE is not between 10 and 100.
 | CanChannel   | `1`
 | CanBitrate   | (default)
 | Id           | `0x07DE`
+| SignalEndian | (default)
 | SignalOffset | `0`
 | SignalSize   | `8`
 | SignalType   | `int`

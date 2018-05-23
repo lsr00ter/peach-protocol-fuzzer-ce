@@ -243,6 +243,7 @@
           "SignalOffset",
           "SignalSize",
           "SignalType",
+          "SignalEndian",
           "Expression"
         ]
       }
