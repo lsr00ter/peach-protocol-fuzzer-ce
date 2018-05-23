@@ -245,13 +245,6 @@
           "SignalType",
           "Expression"
         ]
-      },
-      {
-        "Name": "When To Trigger",
-        "Items": [
-          "When",
-          "StartOnCall"
-        ]
       }
     ],
     "CanTiming": [
