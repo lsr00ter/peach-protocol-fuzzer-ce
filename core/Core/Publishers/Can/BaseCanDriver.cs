@@ -61,7 +61,10 @@ namespace Peach.Core.Publishers.Can
 							if (!_canFrameReceivedHandlers.TryGetValue(msg.Identifier, out handlers))
 								continue;
 
-							handlers.ForEach(x => x(this, msg));
+							lock (handlers)
+							{
+								handlers.ForEach(x => x(this, msg));
+							}
 						}
 					});
 
@@ -170,12 +173,23 @@ namespace Peach.Core.Publishers.Can
 		/// <inheritdoc />
 		public void RegisterCanFrameReceiveHandler(uint id, CanRxEventHandler handler)
 		{
+			HashSet<CanRxEventHandler> handlers;
 			lock (_canFrameReceivedHandlers)
 			{
 				if (!_canFrameReceivedHandlers.ContainsKey(id))
-					_canFrameReceivedHandlers[id] = new HashSet<CanRxEventHandler>();
+				{
+					handlers = new HashSet<CanRxEventHandler>();
+					_canFrameReceivedHandlers[id] = handlers;
+				}
+				else
+				{
+					handlers = _canFrameReceivedHandlers[id];
+				}
 
-				_canFrameReceivedHandlers[id].Add(handler);
+				lock (handlers)
+				{
+					handlers.Add(handler);
+				}
 			}
 		}
 
