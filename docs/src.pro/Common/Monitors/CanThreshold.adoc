@@ -37,7 +37,8 @@ This is used to convert signal data into a usable type in the python threshold e
 |==========================================================
 
 Expression::
-Threshold expression used to determin if the signal value is within spec.
+Statless threshold expression used to determin if the signal value is within spec.
+Expression results are cached for speed, and must not be statefull.
 The threshold expression is specified as a Python 2 expression. 
 The provided expression must evaluate to a bool true/false. 
 Python expressions are single line code statements.
@@ -53,6 +54,7 @@ The Python expressions have access to the following local variables:
 |logger          | Logging interface output stored in debug.log in run folder and test output. logger.Debug(msg)
 |signal          | Signal value decoded based on provided type
 |==========================================================
+
 
 _Optional:_
 
