@@ -100,6 +100,12 @@ namespace Peach.Core.Publishers.Can
 		int Samples { get; set; }
 		int Clock { get; set; }
 
+		/// <summary>
+		/// Capture all frames received on this channel.
+		/// Used by CanCaptureMonitor
+		/// </summary>
+		bool Capturing { get; set; }
+
 		ICanInterface Interface { get; }
 		ICanDriver Driver { get; }
 	}
@@ -122,6 +128,11 @@ namespace Peach.Core.Publishers.Can
 		/// Channels available through interface
 		/// </summary>
 		IEnumerable<ICanChannel> Channels { get; }
+
+		/// <summary>
+		/// Return all captured frames
+		/// </summary>
+		IEnumerable<CanFrame> Capture { get; }
 
 		/// <summary>
 		/// Is interface in open state?  
@@ -187,6 +198,21 @@ namespace Peach.Core.Publishers.Can
 		/// </remarks>
 		/// <returns></returns>
 		Tuple<DateTime, string, Exception> GetLogMessage();
+
+		/// <summary>
+		/// Start capturing can frames on channels marked for capture
+		/// </summary>
+		void StartCapture();
+
+		/// <summary>
+		/// Stop capturing can frame. (captured frames are kept)
+		/// </summary>
+		void StopCapture();
+
+		/// <summary>
+		/// Clear all captured frames, does not stop capturing
+		/// </summary>
+		void ClearCapture();
 	}
 
 	/// <summary>
