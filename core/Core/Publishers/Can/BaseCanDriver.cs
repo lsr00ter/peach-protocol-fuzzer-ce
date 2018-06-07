@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
 using NLog;
 
 namespace Peach.Core.Publishers.Can
@@ -47,6 +44,17 @@ namespace Peach.Core.Publishers.Can
 		public abstract ICanDriver Driver { get; }
 		public abstract IEnumerable<ICanChannel> Channels { get; }
 		public abstract bool IsOpen { get; protected set; }
+
+		public IEnumerable<CanFrame> Capture
+		{
+			get
+			{
+				lock (_capture)
+				{
+					return _capture.ToArray();
+				}
+			}
+		}
 
 		public void Open()
 		{
@@ -176,7 +184,10 @@ namespace Peach.Core.Publishers.Can
 
 		public void ClearCapture()
 		{
-			_capture.Clear();
+			lock (_capture)
+			{
+				_capture.Clear();
+			}
 		}
 
 		#endregion
@@ -201,6 +212,13 @@ namespace Peach.Core.Publishers.Can
 		{
 			_notifyQueue.Add(msg);
 			_rxFrameQueue.Enqueue(msg);
+			if (_isCapturing)
+			{
+				lock (_capture)
+				{
+					_capture.Add(msg);
+				}
+			}
 		}
 
 		/// <inheritdoc />

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Peach.Core.IO;
 
 namespace Peach.Core.Publishers.Can
 {
@@ -263,6 +264,21 @@ namespace Peach.Core.Publishers.Can
 			Identifier = identifier;
 			IsRemote = isRemote;
 			Data = data;
+		}
+
+		/// <summary>
+		/// Convert to binary frame format
+		/// </summary>
+		/// <returns></returns>
+		public BitwiseStream ToBitwiseStream()
+		{
+			var bs = new BitStream();
+			var bw = new BitWriter(bs);
+
+			bw.WriteInt32(31337);
+			// TODO make this part work :)
+
+			return bs;
 		}
 	}
 }
