@@ -1,0 +1,61 @@
+[[Preface]]
+== Preface
+
+This document supports the user through a trial of using {product} to test several different
+real-world applications in various configurations. 
+
+== Usage
+This document shows how {product} should be configured for each application, 
+what monitors are useful for each scenario, and has examples of test runs that
+show the types of faults that {product} can find and the information it gathers
+for those faults.  This should give the user an overview of the capabilities of
+{product} and set expectations for what the user will need to do to use 
+{product} to test their own software.
+
+=== What this document is not
+
+This document is NOT intended to be comprehensive documentation for how to configure
+{product} or a full demonstration of every feature that {product} offers.  It is also
+not meant to help the user install, configure, or troubleshoot {product} for testing
+their own applications.  Users needing assistance with any of those things should 
+consult the {product} User Guide or contact support for assistance.
+
+=== A note on the applications used in the trial
+
+The applications being tested in the trial are all free and open source where
+possible.  In many cases, the source was forked from the original version and
+contrived security vulnerabilities were intentionally introduced into the code
+in order to better demonstrate the features of {product}.  Therefore, the 
+vulnerabilities found by {product} on the trial instance should not be assumed 
+to be present in the publicly available versions of those applications.  In 
+addition, {company} has not done a comprehensive test of those applications so
+we cannot guarantee that additional vulnerabilities are not present in those 
+applications' original source code.
+
+== Configurations
+
+Each pit available in the trial has at least one configuration but in some cases
+there may be two, a basic configuration and an advanced configuration.
+
+=== Basic Configuration
+
+This configuration shows how a user would typically set up {product} to test 
+an application that they either can't compile or can't re-compile with additional
+compiler or linker options.  The applications used in these configurations have
+typically been compiled with debug and no optimizations e.g. gcc -g main.cpp or similar.
+The GDB Monitor is used in most cases to detect faults.
+
+=== Advanced Configuration
+
+This configuration shows how a user would typically set up {product} to test an
+application that they have recompiled with various compiler options such as 
+Address Sanitizer (the advanced configurations used in the trial are all compiled
+this way unless indicated otherwise) and various optimization levels.  
+With ASAN in use, the GDB Monitor is generally not advised since ASAN will 
+terminate the program without sending a signal (e.g. SIGSEGV, SIGABRT, etc.) that
+the debugger will detect.  The Process Monitor is therefore used instead, as it
+will recognize that ASAN has terminated the process for some reason and can gather
+information from the ASAN output in the report for the fault on that particular iteration.
+
+
+// end
