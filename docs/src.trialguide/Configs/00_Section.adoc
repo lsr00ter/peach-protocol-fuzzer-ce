@@ -1,0 +1,13 @@
+[[SampleConfigurations]]
+== Sample Configurations
+
+The following are sample configurations for several different protocols as well as file types that
+{product} can fuzz.  Each sample will already be present and configured on your trial instance and
+you can run those with the supplied seed values to see some examples of the faults that {product}
+can find.
+Each section also has instructions for how to set up the sample configuration, including a brief
+explanation of why {product} has been configured this way for this particular application.
+
+include::./DICOM.adoc[]
+
+// end

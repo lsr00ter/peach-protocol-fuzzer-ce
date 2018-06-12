@@ -1,5 +1,5 @@
 [[DICOM]]
-== DICOM 
+=== DICOM 
 
 This configuration will test an application using DICOM.  The application
 on the trial instance is Mirth Connect.  
@@ -8,15 +8,18 @@ NOTE: Mirth Connect is a Java application, so testing this is slightly
 different than what might be done for an application written in a non-managed 
 language in terms of the monitors that are used.
 
-=== Running the test
+[[DICOM-run]]
+==== Running the test
 
 To run the pre-configured test:
 
 .  Click DICOM Net Provider 
 .  Enter a seed value of 3022.
 .  Click Start
++
+image::{images}/DICOM-run.png[]
 
-=== Configuring DICOM
+==== Configuring DICOM
 
 These steps will create the same configuration as is in use in the 
 DICOM Net Provider configuration that is already present on the trial instance.
@@ -24,7 +27,7 @@ DICOM Net Provider configuration that is already present on the trial instance.
 . Click Library and then click DICOM Net Provider.  
 . Enter a name when prompted and optionally a description, then click Submit.
 
-==== Configuring Variables
+===== Configuring Variables
 
 The first thing you need to configure are the variables that control how {product} will test the application.
 Follow these steps to create a working configuration on your trial instance:
@@ -32,55 +35,60 @@ Follow these steps to create a working configuration on your trial instance:
 . Click Configure Variables.
 . Configure your variables as appropriate for your application.  The following
 should be used for Mirth Connect running on the trial instance:
-.. Target IPv4 Address: set to 127.0.0.1 since that is what Mirth Connect is configured to listen on
-.. Target Port: set to 6662.  Mirth Connect has a DICOM configuration already present that uses this port
-.. Source Application Entity Title: Leave the default FUZZERSCU.  Mirth Connect is configured to allow connections that use this application entity title.
-.. Target Application Entity Title: Leave the default TARGET.  Mirth Connect is configured to have this Application Entity Title
-.. Store Listener Port:  Leave the default 5000.  Mirth Connect is configured to use this port for C-STORE messages.  {product} will listen on this port for Mirth Connect to send any C-STORE messages.
-.. Supports C-ECHO Messages: leave this value to the default of true.
-.. Supports C-STORE Messages: leave this value to the default of true.
-.. Supports C-FIND Messages: set this to false.  Mirth Connect does not support C-Find messages and you will receive an error if {product} tries to send one as part of its testing.
-.. Supports C-MOVE Messages: set this to false.  Mirth Connect does not support C-Move messages and you will receive an error if {product} tries to send one as part of its testing.
+.. Target IPv4 Address: set to `127.0.0.1` since that is what Mirth Connect is configured to listen on
+.. Target Port: set to `6662`.  Mirth Connect has a DICOM configuration already present that uses this port
+.. Source Application Entity Title: Leave the default `FUZZERSCU`.  Mirth Connect is configured to allow connections that use this application entity title.
+.. Target Application Entity Title: Leave the default `TARGET`.  Mirth Connect is configured to have this Application Entity Title
+.. Store Listener Port:  Leave the default `5000`.  Mirth Connect is configured to use this port for `C-STORE` messages.  {product} will listen on this port for Mirth Connect to send any C-STORE messages.
+.. Supports C-ECHO Messages: leave this value to the default of `true`.
+.. Supports C-STORE Messages: leave this value to the default of `true`.
+.. Supports C-FIND Messages: set this to `false`.  Mirth Connect does not support C-Find messages and you will receive an error if {product} tries to send one as part of its testing.
+.. Supports C-MOVE Messages: set this to `false`.  Mirth Connect does not support C-Move messages and you will receive an error if {product} tries to send one as part of its testing.
 .. Under Advanced Configuration, leave all the defaults as they are acceptable for Mirth Connect.  If you have an application that takes a long time to start up or process messages (e.g. when using a debug build or running on slower hardware), then you may need to increase the values of some or all of these settings.
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
 .. Once all the settings have the desired values, click Save.
++
+image::{images}/DICOM-basic-variables.png[]
 
-==== Configuring Agents and Monitors
-An Agent runs either in-process of {product} or can be installed and run on a remote machine.
-For this configuration, only a single local agent is required.
+include::../Common/AddAgent.adoc[]
 
-. Click Monitoring
-. Click Add Agent and enter a name.  Leave the Location setting to the default local://
-. Click Save
+===== Configuring Monitors
+For Mirth connect, you will want the following monitors:
 
-A Monitor is something that can monitor a particular thing in some way, such as controlling a process, launching a debugger, or observing the state of a socket.
-Monitors allow {product} to detect faults on a test run.
-They can also gather useful data about what occurred when the fault was detected.
-You will need a Process monitor to control Mirth Connect and a Syslog monitor to detect faults from the exceptions that the JVM throws.
-A Network Capture monitor is also useful to see the actual data that was sent that triggered the fault, although this particular monitor will be used for data collection only and won't actually trigger any faults.
+* Process Monitor.
+This will allow {product} to launch Mirth Connect so that it can fuzz the application.
+* Syslog Monitor.
+Mirth Connect will log exceptions to the syslog, so this monitor will allow {product} to detect faults by monitoring the syslog for exceptions.
+For other applications, a Syslog monitor can be useful to gather data about the state of the application when a fault was found, but in this particular case it is the best way to determine if a fault has occurred.
+* Network Capture monitor.
+Since DICOM is a network protocol, this monitor will allow {product} to capture the actual data that was sent and received as a pcap.
+This will help determine what may have caused a fault and could also be useful in trying to create a repro or test case that can aid in creating a fix for the application.
+Any configuration that is fuzzing a network protocol should typically have a Network Capture monitor.
+
+To add and configure the monitors:
 
 . Click Add Monitor.  In the pop-up, scroll down and select Process.  Click Ok.
-. Under Executable, enter the location of Mirth Connect's launcher, which is /var/targets/MirthConnect/mcserver
-This will allow the Process Monitor to launch the application when fuzzing starts.  
-. Do not change any of the other settings for this Monitor.  
+. Under Executable, enter `/var/targets/MirthConnect/mcserver` which is the location of Mirth Connect's launcher. 
+This will allow the Process Monitor to launch the application when fuzzing starts.
+Do not change any of the other settings for this Monitor.
 . Click Save
++
+image:{images}/DICOM-process-monitor.png[]
 . Click Add Monitor and select Syslog.
 . Leave the defaults for Interface and Port
-. Under Fault Regex, enter .\[a-zA-Z]+Exception:. so that the monitor will log a fault any time Mirth Connect throws an exception.  This is the best way to detect faults for this particular Java application
+. Under Fault Regex, enter `.\[a-zA-Z]+Exception:.` so that the monitor will log a fault any time Mirth Connect throws an exception.
+This is the best way to detect faults for this particular Java application
 . Click Save
++
+image:{images}/DICOM-syslog-monitor.png[]
 . Click Add Monitor.  In the pop-up, scroll down and select Network Capture under the Data Collection section.  Click Ok.
-. Under Device, enter lo (for loopback, since Mirth Connect is listening on the loopback interface)
-. Under Filter, enter port ##TargetPort## to capture all traffic going to or from the port you specified when you configured the variables in the previous section.
+. Under Device, enter `lo` (for loopback, since Mirth Connect is listening on the loopback interface)
+. Under Filter, enter port `##TargetPort##` to capture all traffic going to or from the port you specified when you configured the variables in the previous section.
 . Click Save
++
+image:{images}/DICOM-network-capture-monitor.png[]
 
-==== Testing your configuration
-You should always test your configuration to ensure that {product} is able to fuzz your application.
-This will run some control iterations to ensure that your application responds as expected to normal input.
+include::../Common/TestConfig.adoc[]
+Follow the steps under <<DICOM-run, Running the test>> to start testing the application.
 
-. Click Test
-. Click Begin Test
-. Once testing is complete, you will see the results.  Correct any errors in your Variables or Monitoring if the test is not successful.
-. Once the test has passed, click Continue.
-. You can now fuzz the application.  Follow the steps under Running the test using the supplied seed value.
-
-
+// end

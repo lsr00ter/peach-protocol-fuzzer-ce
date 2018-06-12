@@ -23,7 +23,6 @@ v{BUILDTAG}
 ifdef::backend-pdf[]
 :pagenums:
 :source-highlighter: coderay
-include::../Common/Abstract.adoc[]
 endif::[]
 
 // This document is one of two books that together form the official
@@ -39,7 +38,13 @@ endif::[]
 
 :leveloffset: 0
 <<<
-include::01_Preface/00_Section.adoc[]
+include::../01_Preface/00_Section.adoc[]
 
+:leveloffset: 0
+<<<
+include::../Configs/00_Section.adoc[]
 
+:leveloffset: 0
+<<<
+include::../Appendix/00_CommonTasks.adoc[]
 // end

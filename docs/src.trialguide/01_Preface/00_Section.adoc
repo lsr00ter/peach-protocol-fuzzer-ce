@@ -57,5 +57,6 @@ the debugger will detect.  The Process Monitor is therefore used instead, as it
 will recognize that ASAN has terminated the process for some reason and can gather
 information from the ASAN output in the report for the fault on that particular iteration.
 
+include::01_Access.adoc[]
 
 // end
