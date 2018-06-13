@@ -1,0 +1,10 @@
+==== Running the test
+
+To run the pre-configured test:
+
+. Click *{configname}*.
+. Enter a seed value of *{seedval}*.
+. Enter a Stop Test Case value of *{stopcase}*.
+. Click *Start*.
++
+image::{images}/{runimage}[]

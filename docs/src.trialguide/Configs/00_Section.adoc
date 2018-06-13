@@ -10,4 +10,6 @@ explanation of why {product} has been configured this way for this particular ap
 
 include::./DICOM.adoc[]
 
+include::./HL7.adoc[]
+
 // end
