@@ -6,20 +6,19 @@
 :stopcase: 30
 :targetexe: /var/targets/dnp3/master-demo
 :runimage: DNP3-Master-run.png
-[[DNP3]]
-=== {protocol}
+[[DNP3-Master]]
+=== {protocol}-Master
 
 This configuration will test an application using {protocol}.  
-Separate configurations are available for both master and outstation.
-Additionally, this configuration has two versions, a basic configuration and an advanced configuration.
-The advanced configuration (for both master and oustation) are compiled with Address Sanitizer, debug, and Optimization Level 1.
+It has two versions, a basic configuration and an advanced configuration.
+The advanced configuration is compiled with Address Sanitizer, debug, and Optimization Level 1.
 
-[[DNP3-Master]]
+[[DNP3-Master-RunTest]]
 include::../Common/RunTest.adoc[]
 
 include::../Common/ConfigTest.adoc[]
 
-===== Configuring Variables.
+===== Configuring Variables
 
 The first thing you need to configure are the variables that control how {product} will test the application.
 Both the Basic and Advanced configuration will use the same variables with the same values.
@@ -34,9 +33,9 @@ should be used for {targetapp} running on the trial instance:
 .. DNP3 Source Address:  Set to *10* to match the configuration of {targetapp}.
 .. Under *Advanced Configuration*, leave all the defaults as they are as they are acceptable for {targetapp}.
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
-.. Once all the settings have the desired values, click *Save*.
+. Once all the settings have the desired values, click *Save*.
 +
-image::{images}/DICOM-basic-variables.png[]
+image::{images}/DNP3-Master-variables.png[]
 
 include::../Common/AddAgent.adoc[]
 
@@ -52,13 +51,51 @@ Since {protocol} is a network protocol, this monitor will allow {product} to cap
 This will help determine what may have caused a fault and could also be useful in trying to create a repro or test case that can aid in creating a fix for the application.
 Any configuration that is fuzzing a network protocol should typically have this monitor.
 
-
 To add and configure the monitors:
 
 . Click *Add Monitor*.  In the pop-up, scroll down and select *Gdb*.  Click *Ok*.
 . Under *Executable*, enter *{targetexe}* which is the location of {targetapp}'s launcher. 
 This will allow the monitor to launch the application when fuzzing starts.
-Do not change any of the other settings for this monitor.
+. Under *Advanced*, set the value of *Start On Call* to *StartIterationEvent*.
+This is important because {product} will try to initially connect to {targetapp} before fuzzing begins.
+Setting this to *StartIterationEvent* ensures that {product} will launch {targetapp} at the beginning of each test iteration so that {targetapp} is listening when {product} makes its initial connection.
+Changing this setting is necessary when fuzzing network protocols for most server applications.
+. Do not change any of the other settings for this monitor.
+. Click *Save*.
++
+image:{images}/dnp3-master-gdb-monitor.png[]
+. Click *Add Monitor*.  In the pop-up, scroll down and select *Network Capture* under the *Data Collection* section.  Click *Ok*.
+. Under *Device*, enter *lo* (for loopback, since {targetapp} is listening on the loopback interface)
+. Under *Filter*, enter *port ##TargetPort##* to capture all traffic going to or from the port you specified when you configured the variables in the previous section.
+. Click *Save*.
++
+image:{images}/dnp3-network-capture-monitor.png[]
+
+===== Configuring Monitors for Advanced 
+The Advanced configuration is targeting {targetapp} compiled with Debug, ASan (Address Sanitizer), and Optimization level 1. 
+You will therefore want the following monitors:
+
+* *Process Monitor*.
+This will allow {product} to launch {targetapp}.
+Because {targetapp} is compiled with ASan, the Process Monitor will detect the program exited due to an error and gather the output from ASan about the nature of the crash.
++
+WARNING: Do not use the GDB Monitor for applications that are compiled with ASan.
+It is not compatible with ASan.
+* *Network Capture monitor*.
+Since {protocol} is a network protocol, this monitor will allow {product} to capture the actual data that was sent and received as a pcap.
+This will help determine what may have caused a fault and could also be useful in trying to create a repro or test case that can aid in creating a fix for the application.
+Any configuration that is fuzzing a network protocol should typically have this monitor.
+
+To add and configure the monitors:
+
+. Click *Add Monitor*.  In the pop-up, scroll down and select *Process*.  Click *Ok*.
+. Under *Executable*, enter *{targetexe}* which is the location of {targetapp}'s launcher. 
+This will allow the monitor to launch the application when fuzzing starts.
+. Under *Advanced*, set the value of *Start On Call* to *StartIterationEvent*.
+This is important because {product} will try to initially connect to {targetapp} before fuzzing begins.
+Setting this to *StartIterationEvent* ensures that {product} will launch {targetapp} at the beginning of each test iteration so that {targetapp} is listening when {product} makes its initial connection.
+Changing this setting is necessary when fuzzing network protocols for most server applications.
+. Do not change any of the other settings for this monitor.
 . Click *Save*.
 +
 image:{images}/dnp3-master-gdb-monitor.png[]

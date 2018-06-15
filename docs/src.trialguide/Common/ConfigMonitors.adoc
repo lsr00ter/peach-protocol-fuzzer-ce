@@ -1,0 +1,82 @@
+// inputs:
+// configtype: set to basic, advanced, or leave undefined
+// compileroptions: set to what compiler options were used, should be plain English sentence
+// gdb: set to anything to include gdb monitor and config steps
+// process: set to anything to include process monitor and config steps
+// pcap: includes network capture monitor and config steps, sets Filter to value of {pcap}
+// startoncall: includes steps to set "Start On Call" to the value of {startoncall} for gdb and/or process
+// asanwarn: set to anything to include a warning that GDB monitor is not compatible with asan
+
+// also should be set, but not specific to this file:
+// pitname: name of pit in use, images for it should be in {images}/{pitname}/image-name.png
+// targetapp: friendly name of target application e.g. "opendnp3" and not outstation-demo
+// targetexe: value used for gdb, process, and anywhere else the executable is required
+// protocol: the protocol being tested.
+ifdef::configtype[]
+===== Configuring the monitors for {configtype}
+The {configtype} configuration is targeting {targetapp} compiled with {compileroptions}.
+endif::[]
+ifndef::configtype[]
+===== Configuring the monitors
+endif::[]
+This configuration is targeting {targetapp} compiled with {compileroptions}.
+You will therefore want the following monitors:
+
+ifdef::gdb[]
+* *Gdb Monitor*.
+This will allow {product} to launch {targetapp} from within GDB so that GDB attaches to {targetapp}.
+{product} will monitor GDB and attempt to analyze any crashes that GDB detects based on receiving signals from the application being tested.
+endif::[]
+ifdef::process[]
+* *Process Monitor*.
+This will allow {product} to launch {targetapp}.
+ifdef::asanwarn[]
+Because {targetapp} is compiled with ASan, the Process Monitor will detect the program exited due to an error and gather the output from ASan about the nature of the crash.
++
+WARNING: Do not use the GDB Monitor for applications that are compiled with ASan.
+It is not compatible with ASan.
+endif::[]
+endif::[]
+ifdef::pcap[]
+* *Network Capture monitor*.
+Since {protocol} is a network protocol, this monitor will allow {product} to capture the actual data that was sent and received as a pcap.
+This will help determine what may have caused a fault and could also be useful in trying to create a repro or test case that can aid in creating a fix for the application.
+Any configuration that is fuzzing a network protocol should typically have this monitor.
+endif::[]
+
+// Steps to configure, should be in same order as above
+To add and configure the monitors:
+
+ifdef::gdb[]
+. Click *Add Monitor*.  In the pop-up, scroll down and select *Gdb*.  Click *Ok*.
+. Under *Executable*, enter *{targetexe}* which is the location of {targetapp}'s launcher. 
+This will allow the monitor to launch the application when fuzzing starts.
+Do not change any of the other settings for this monitor.
+. Click *Save*.
++
+image:{images}/{pitname}/gdb-monitor.png[]
+endif::[]
+ifdef::process[]
+. Click *Add Monitor*.  In the pop-up, scroll down and select *Process*.  Click *Ok*.
+. Under *Executable*, enter *{targetexe}* which is the location of {targetapp}'s launcher. 
+This will allow the monitor to launch the application when fuzzing starts.
+ifdef::startoncall[]
+. Under *Advanced*, set the value of *Start On Call* to *StartIterationEvent*.
+This is important because {product} will try to initially connect to {targetapp} before fuzzing begins.
+Setting this to *StartIterationEvent* ensures that {product} will launch {targetapp} at the beginning of each test iteration so that {targetapp} is listening when {product} makes its initial connection.
+Changing this setting is necessary when fuzzing network protocols for most server applications.
+endif::[]
+. Do not change any of the other settings for this monitor.
+. Click *Save*.
++
+image:{images}/{pitname}/process-monitor.png[]
+endif::[]
+ifdef::pcap[]
+. Click *Add Monitor*.  In the pop-up, scroll down and select *Network Capture* under the *Data Collection* section.  Click *Ok*.
+. Under *Device*, enter *lo* (for loopback, since {targetapp} is listening on the loopback interface)
+. Under *Filter*, enter *{pcap}* to capture all traffic going to or from the port you specified when you configured the variables in the previous section.
+. Click *Save*.
++
+image:{images}/{pitname}-network-capture-monitor.png[]
+endif::[]
+// end

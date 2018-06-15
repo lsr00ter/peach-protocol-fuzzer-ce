@@ -1,5 +1,31 @@
 ==== Running the test
 
+
+ifdef::advancedconfigname[]
+
+
+To run the pre-configured basic test:
+
+. Click *{configname}*.
+. Enter a seed value of *{seedval}*.
+. Enter a Stop Test Case value of *{stopcase}*.
+. Click *Start*.
++
+image::{images}/{runimage}[]
+
+To run the pre-configured advanced test:
+
+. Click *{advancedconfigname}*.
+. Enter a seed value of *{seedval}*.
+. Enter a Stop Test Case value of *{stopcase}*
+. Click *Start*.
++
+image::{images}/{advancedrunimage}[]
+endif::[]
+
+// no advanced config, assume basic and only show that
+ifndef::advancedconfigname[]
+
 To run the pre-configured test:
 
 . Click *{configname}*.
@@ -8,3 +34,6 @@ To run the pre-configured test:
 . Click *Start*.
 +
 image::{images}/{runimage}[]
+endif::[]
+
+
