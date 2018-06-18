@@ -2,6 +2,7 @@
 // configtype: set to basic, advanced, or leave undefined
 // compileroptions: set to what compiler options were used, should be plain English sentence
 // gdb: set to anything to include gdb monitor and config steps
+// args: set to any arguments that need to be passed either to process or gdb monitors
 // process: set to anything to include process monitor and config steps
 // pcap: includes network capture monitor and config steps, sets Filter to value of {pcap}
 // startoncall: includes steps to set "Start On Call" to the value of {startoncall} for gdb and/or process
@@ -52,6 +53,9 @@ ifdef::gdb[]
 . Under *Executable*, enter *{targetexe}* which is the location of {targetapp}'s launcher. 
 This will allow the monitor to launch the application when fuzzing starts.
 Do not change any of the other settings for this monitor.
+ifdef::args[]
+. Under *Arguments*, enter *{args}*.
+endif::[]
 . Click *Save*.
 +
 image:{images}/{pitname}/gdb-monitor.png[]
@@ -60,6 +64,9 @@ ifdef::process[]
 . Click *Add Monitor*.  In the pop-up, scroll down and select *Process*.  Click *Ok*.
 . Under *Executable*, enter *{targetexe}* which is the location of {targetapp}'s launcher. 
 This will allow the monitor to launch the application when fuzzing starts.
+ifdef::args[]
+. Under *Arguments*, enter *{args}*.
+endif::[]
 ifdef::startoncall[]
 . Under *Advanced*, set the value of *Start On Call* to *StartIterationEvent*.
 This is important because {product} will try to initially connect to {targetapp} before fuzzing begins.
@@ -77,6 +84,6 @@ ifdef::pcap[]
 . Under *Filter*, enter *{pcap}* to capture all traffic going to or from the port you specified when you configured the variables in the previous section.
 . Click *Save*.
 +
-image:{images}/{pitname}-network-capture-monitor.png[]
+image:{images}/{pitname}/network-capture-monitor.png[]
 endif::[]
 // end

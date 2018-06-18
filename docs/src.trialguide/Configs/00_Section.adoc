@@ -33,4 +33,6 @@ include::./DNP3-Master.adoc[]
 
 include::./DNP3-Slave.adoc[]
 
+include::./HTTP.adoc[]
+
 // end
