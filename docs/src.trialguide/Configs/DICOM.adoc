@@ -1,6 +1,6 @@
 :targetapp: Mirth Connect
 :protocol: DICOM
-:pitname: DICOM Net Provider
+:pitname: DICOM_Net_Provider
 :configname: Example-DICOM Net Provider
 :seedval: 3022
 :stopcase: 100

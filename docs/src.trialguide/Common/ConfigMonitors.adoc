@@ -6,6 +6,7 @@
 // process: set to anything to include process monitor and config steps
 // pcap: includes network capture monitor and config steps, sets Filter to value of {pcap}
 // startoncall: includes steps to set "Start On Call" to the value of {startoncall} for gdb and/or process
+// startonexit: includes steps to set "Start On Call" for exit iteration event
 // asanwarn: set to anything to include a warning that GDB monitor is not compatible with asan
 // delaystarthack: set to anything to include instructions for adding automation to delay the start until gdb is ready
 // syslog: set to include instructions on setting up a syslog monitor.
@@ -73,6 +74,12 @@ Do not change any of the other settings for this monitor.
 ifdef::args[]
 . Under *Arguments*, enter *{args}*.
 endif::[]
+ifdef::startonexit[]
+. Under *Advanced*, set the value of *Start On Call* to *ExitIterationEvent*.
+This is important because {product} will normally try to execute the target when the session starts.
+Because this sample is fuzzing images with an application, the fuzzed image is actually created on each iteration.
+As a result, the target has to be invoked at the end of the iteration in order to ensure that the fuzzed image has been created and written to a file for the target to process.
+endif::[]
 . Click *Save*.
 +
 image:{images}/{pitname}/gdb-monitor.png[]
@@ -89,6 +96,12 @@ ifdef::startoncall[]
 This is important because {product} will try to initially connect to {targetapp} before fuzzing begins.
 Setting this to *StartIterationEvent* ensures that {product} will launch {targetapp} at the beginning of each test iteration so that {targetapp} is listening when {product} makes its initial connection.
 Changing this setting is necessary when fuzzing network protocols for most server applications.
+endif::[]
+ifdef::startonexit[]
+. Under *Advanced*, set the value of *Start On Call* to *ExitIterationEvent*.
+This is important because {product} will normally try to execute the target when the session starts.
+Because this sample is fuzzing images with an application, the fuzzed image is actually created on each iteration.
+As a result, the target has to be invoked at the end of the iteration in order to ensure that the fuzzed image has been created and written to a file for the target to process.
 endif::[]
 . Do not change any of the other settings for this monitor.
 . Click *Save*.
