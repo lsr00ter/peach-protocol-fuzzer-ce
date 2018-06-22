@@ -3,8 +3,8 @@
 :pitname: PNG 
 :configname: Example-PNG-Basic
 :advancedconfigname: Example-PNG-Advanced
-:seedval: 47918
-:stopcase: 20
+:seedval: 64520
+:stopcase: 100
 :targetexe: /var/targets/ImageMagick/bin/identify
 :runimage: {pitname}/run-test.png
 :advancedrunimage: {runimage} 
@@ -36,8 +36,8 @@ Follow these steps to create a working configuration on your trial instance:
 . Configure your variables as appropriate for your application.  The following
 should be used for {targetapp} running on the trial instance:
 .. Fuzzed Data File: leave the default of *fuzzed.png*
-.. Seed File: leave the default of *\*.png*
-.. Sample Path: leave the default of *##PitLibraryPath##/_Common/Samples/Image*
+.. Seed File: leave the default of *{asterisk}.png*
+.. Sample Path: leave the default of *{2H}PitLibraryPath##/_Common/Samples/Image*
 .. Under *Advanced Configuration*, leave all the defaults as they are acceptable for {targetapp}.
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
 . Once all the settings have the desired values, click *Save*.

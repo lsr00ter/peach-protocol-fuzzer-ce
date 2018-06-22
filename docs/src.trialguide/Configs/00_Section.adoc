@@ -1,3 +1,5 @@
+:2H: ##
+
 [[SampleConfigurations]]
 == Sample Configurations
 
@@ -23,7 +25,6 @@ image::{images}/sample-configs.png[]
 NOTE: Your trial instance may not have every Configuration pictured here.  
 The exact Configurations available will depend on what Pits are included with your trial license.
 . Enter the appropriate values for *Seed* and *Stop Test Case*
-
 
 include::./DICOM.adoc[]
 
