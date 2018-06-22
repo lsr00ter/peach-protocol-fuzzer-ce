@@ -6,8 +6,8 @@
 :seedval: 22555
 :stopcase: 30
 :targetexe: /var/targets/dnp3/master-demo
-:runimage: DNP3-Master-run.png
-:advancedrunimage: DNP3-Master-run-advanced.png
+:runimage: {pitname}/run-test.png
+:advancedrunimage: {runimage}
 [[DNP3-Master]]
 === {protocol}-Master
 
@@ -42,7 +42,7 @@ should be used for {targetapp} running on the trial instance:
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
 . Once all the settings have the desired values, click *Save*.
 +
-image::{images}/DNP3-Master-variables.png[]
+image::{images}/{pitname}/variables.png[]
 
 include::../Common/AddAgent.adoc[]
 

@@ -23,8 +23,8 @@ The {configtype} configuration is targeting {targetapp} compiled with {compilero
 endif::[]
 ifndef::configtype[]
 ===== Configuring the monitors
-endif::[]
 This configuration is targeting {targetapp} compiled with {compileroptions}.
+endif::[]
 You will therefore want the following monitors:
 
 ifdef::gdb[]

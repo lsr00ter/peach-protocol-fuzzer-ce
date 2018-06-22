@@ -7,8 +7,8 @@
 :stopcase: 50
 :targetexe: /var/targets/dnp3/outstation-demo
 :advancedtargetexe: /var/targets/advanced/dnp3/oustation-demo
-:runimage: DNP3-Slave-run.png
-:advancedrunimage: DNP3-Slave-advanced-run.png
+:runimage: {pitname}/run-test.png 
+:advancedrunimage: {runimage} 
 [[DNP3-Slave]]
 === {protocol}-Slave
 
@@ -43,7 +43,7 @@ should be used for {targetapp} running on the trial instance:
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
 . Once all the settings have the desired values, click *Save*.
 +
-image::{images}/DNP3-Slave-variables.png[]
+image::{images}/{pitname}/variables.png[]
 
 include::../Common/AddAgent.adoc[]
 
