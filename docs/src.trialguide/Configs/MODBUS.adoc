@@ -34,9 +34,8 @@ Follow these steps to create a working configuration on your trial instance:
 . Click *Configure Variables*.
 . Configure your variables as appropriate for your application.  The following
 should be used for {targetapp} running on the trial instance:
-.. Fuzzed Data File: leave the default of *fuzzed.png*
-.. Seed File: leave the default of *{asterisk}.png*
-.. Sample Path: leave the default of *{2H}PitLibraryPath##/_Common/Samples/Image*
+.. Listen IPv4 Address: Leave the default of *0.0.0.0* so that peach will listen on all interfaces.
+.. Listen Port: Leave the default of *502* since {targetapp} will also use this port. 
 .. Under *Advanced Configuration*, leave all the defaults as they are acceptable for {targetapp}.
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
 . Once all the settings have the desired values, click *Save*.
@@ -48,13 +47,15 @@ include::../Common/AddAgent.adoc[]
 :configtype: basic
 :compileroptions: Debug enabled
 :gdb:
+:startoncall:
 :pcap: port ##ListenPort##
 :args: -m tcp 127.0.0.1
-:startoncall:
 :syslog!:
+:process!:
 
 include::../Common/ConfigMonitors.adoc[]
 
+:startoncall!:
 
 include::../Common/TestConfig.adoc[]
 Follow the steps under <<MODBUS-Master-RunTest, Running the test>> to start testing the application.
@@ -94,9 +95,14 @@ Follow these steps to create a working configuration on your trial instance:
 . Click *Configure Variables*.
 . Configure your variables as appropriate for your application.  The following
 should be used for {targetapp} running on the trial instance:
-.. Fuzzed Data File: leave the default of *fuzzed.png*
-.. Seed File: leave the default of *{asterisk}.png*
-.. Sample Path: leave the default of *{2H}PitLibraryPath##/_Common/Samples/Image*
+.. Target IPv4 Address: Set to *127.0.0.1* to ensure that {product} can connect to {targetapp}.
+.. Target Port: Leave the default of *502* since {targetapp} will use this value by default. 
+.. Coil Address: Leave the default of *1*.
+.. Descrete Input Address: Leave the default of *1*.
+.. Input Register: Leave the default of *1*.
+.. Holding Register: Leave the default of *1*.
+.. File Number: Leave the default of *1*.
+.. FIFO Pointer Address: Leave the default of *1*.
 .. Under *Advanced Configuration*, leave all the defaults as they are acceptable for {targetapp}.
 .. Under System Defines, do NOT change any of the values present.  These values normally do not require changing.
 . Once all the settings have the desired values, click *Save*.
@@ -108,11 +114,13 @@ include::../Common/AddAgent.adoc[]
 // everything from Master should be already set and should just work here
 :configtype: basic
 :args: -m tcp
+:startoncall!:
 
 include::../Common/ConfigMonitors.adoc[]
 
 :pcap!:
 :process!:
+:gdb!:
 :configtype!:
 :asanwarn!:
 :compileroptions!:
