@@ -3,8 +3,9 @@
 :pitname: JPG 
 :configname: Example-JPG-Basic
 :advancedconfigname: Example-JPG-Advanced
-:seedval: 47918
-:stopcase: 20
+:seedval: 31328 
+:startcase: 370
+:stopcase: 415
 :targetexe: /var/targets/ImageMagick/bin/identify
 :runimage: {pitname}/run-test.png
 :advancedrunimage: {runimage} 
