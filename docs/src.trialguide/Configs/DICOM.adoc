@@ -3,6 +3,7 @@
 :pitname: DICOM_Net_Provider
 :configname: Example-DICOM Net Provider
 :seedval: 3022
+:startcase: 75
 :stopcase: 100
 :targetexe: /var/targets/MirthConnect/mcserver
 :runimage: DICOM-run.png
@@ -85,5 +86,7 @@ image:{images}/DICOM-network-capture-monitor.png[]
 
 include::../Common/TestConfig.adoc[]
 Follow the steps under <<DICOM-run, Running the test>> to start testing the application.
+
+:startcase!:
 
 // end

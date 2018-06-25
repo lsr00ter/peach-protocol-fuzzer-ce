@@ -4,6 +4,7 @@
 :configname: Example-PNG-Basic
 :advancedconfigname: Example-PNG-Advanced
 :seedval: 64520
+:startcase: 90
 :stopcase: 100
 :targetexe: /var/targets/ImageMagick/bin/identify
 :runimage: {pitname}/run-test.png
@@ -88,4 +89,5 @@ Follow the steps under <<PNG-RunTest, Running the test>> to start testing the ap
 :advancedtargetexe!: 
 :runimage!:
 :advancedrunimage!:
+:startcase!:
 // end

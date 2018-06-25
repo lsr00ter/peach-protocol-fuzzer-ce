@@ -3,7 +3,7 @@
 :pitname: HL7 Net TCP MLLP
 :configname: Example-HL7 Net TCP MLLP
 :seedval: 9182
-:stopcase: 100
+:stopcase: 15
 :targetexe: /var/targets/MirthConnect/mcserver
 :runimage: HL7-run.png
 [[HL7]]
