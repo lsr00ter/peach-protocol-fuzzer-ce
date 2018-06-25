@@ -1,4 +1,4 @@
-:product: Peach Fuzzer Professional
+:product: Peach Fuzzer
 
 = {product}: Trial Guide
 Peach Tech
