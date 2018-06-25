@@ -3,17 +3,16 @@
 [[SampleConfigurations]]
 == Sample Configurations
 
-The following are sample configurations for several different protocols as well as file types that
-{product} can fuzz.
-Each sample will already be present and configured on your trial instance and
-you can run those with the supplied seed values to see some examples of the faults that {product}
-can find.  
+The following are sample configurations for several different protocols as well as file types that {product} can fuzz.
+Each sample will already be present and configured on your trial instance.
+You can run those with the supplied seed values to see some examples of the faults that {product} can find.  
 Each section below has instructions for how to set up the sample configuration, including a brief
 explanation of why {product} has been configured this way for this particular application.
-It is strongly recommended that you use the supplied values in each section for the *Seed* and *Stop Test Case*.
-These values have been selected to guarantee that you can create a test run that will find faults in the 
-target applications within a few minutes.
+It is strongly recommended that you use the supplied values in each section for the *Seed* and *Stop Test Case* (and *Start Test Case* if indicated).
+These values have been selected to guarantee that you can create a test run that will find faults in the target applications within a few minutes.
 
+[[RunningSamples]]
+=== Running the Samples
 To run the pre-configured examples:
 
 . Click *Library* 
@@ -24,7 +23,8 @@ image::{images}/click-library.png[]
 image::{images}/sample-configs.png[]
 NOTE: Your trial instance may not have every Configuration pictured here.  
 The exact Configurations available will depend on what Pits are included with your trial license.
-. Enter the appropriate values for *Seed* and *Stop Test Case*
+. Enter the appropriate values for *Seed* and *Stop Test Case*.
+. Enter the appropriate value for *Start Test Case* if specified.  Otherwise, leave the default of *1*.
 
 include::./DICOM.adoc[]
 

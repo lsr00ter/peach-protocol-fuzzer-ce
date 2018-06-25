@@ -1,8 +1,9 @@
 :product: Peach Fuzzer Professional
 
 = {product}: Trial Guide
-Peach Fuzzer, LLC
+Peach Tech
 v{BUILDTAG}
+:company: Peach Tech
 :doctype: book
 :compat-mode:
 :experimental:
