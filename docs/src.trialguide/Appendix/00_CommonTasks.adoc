@@ -8,4 +8,6 @@ include::01_AddAgent.adoc[]
 
 include::02_UsingVariables.adoc[]
 
+include::03_Faults.adoc[]
+
 //end

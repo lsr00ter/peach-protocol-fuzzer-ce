@@ -1,7 +1,7 @@
 
 :h: #
 :2h: ##
-=== Using Variables
+=== Using variables
 
 {product} supports using variables for things such as parameters for monitors and values for other variables.
 All variables are surrounded by double hash marks e.g. *{2h}*.
