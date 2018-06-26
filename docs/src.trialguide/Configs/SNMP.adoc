@@ -4,7 +4,7 @@
 :configname: Example-SNMPv3_Server-Basic
 :advancedconfigname: Example-SNMPv3_Server-Advanced
 :seedval: 47918
-:stopcase: 20
+:stopcase: 10
 :targetexe: /usr/local/bin/snmpd
 :runimage: {pitname}/run-test.png
 :advancedrunimage: {runimage} 
