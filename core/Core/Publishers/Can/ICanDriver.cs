@@ -252,6 +252,22 @@ namespace Peach.Core.Publishers.Can
 		public bool IsError;
 
 		/// <summary>
+		/// Is extended frame
+		/// </summary>
+		public bool IsExtended
+		{
+			get { return Identifier > 0x7FF; }
+		}
+
+		/// <summary>
+		/// Is frame FD
+		/// </summary>
+		public bool IsFd
+		{
+			get { return Data.Length > 8; }
+		}
+
+		/// <summary>
 		/// Data portion of can frame.  Excludes ID, flags, etc.
 		/// </summary>
 		public byte[] Data;
@@ -270,15 +286,54 @@ namespace Peach.Core.Publishers.Can
 		/// Convert to binary frame format
 		/// </summary>
 		/// <returns></returns>
-		public BitwiseStream ToBitwiseStream()
+		public BitwiseStream ToPcapBitwiseStream()
 		{
+			// We don't yet support FD frames
+			if (IsFd)
+			{
+				return new BitStream();
+			}
+
+			// PCAP Packet Data
+
 			var bs = new BitStream();
 			var bw = new BitWriter(bs);
 
-			bw.WriteInt32(31337);
-			// TODO make this part work :)
+			bw.BigEndian();
+			bw.WriteBit(IsExtended ? 1 : 0); // Extended flag
+			bw.WriteBit(IsRemote ? 1 : 0); // RTR?
+			bw.WriteBit(IsError ? 1 : 0); // RTR?
+			bw.WriteBits(Identifier, 29); //ID
+			bw.WriteByte((byte)Data.Length);	// DLC
+			bw.WriteBytes(new byte[] {0,0,0}); // reserved
+			bw.WriteBytes(Data);
+			bw.WriteBytes(new byte[] {0,0,0}); // reserved
 
-			return bs;
+			bs.Position = 0;
+			
+			// PCAP Frame Header
+
+			var span = (Timestamp.ToUniversalTime() - DateTime.Parse("01/01/1970"));
+
+			var pcapFrame = new BitStream();
+			var pcapWriter = new BitWriter(pcapFrame);
+
+			pcapWriter.WriteUInt32((uint)span.TotalSeconds);
+			pcapWriter.WriteUInt32((uint)(span.Milliseconds - (span.TotalSeconds*1000)));
+			pcapWriter.WriteUInt32((uint)bs.Length);
+			pcapWriter.WriteUInt32((uint)bs.Length);
+
+			var bsLength = bs.Length;
+			var pcapLength1 = pcapFrame.Length;
+
+			bs.CopyTo(pcapFrame);
+
+			var pcapLength2 = pcapFrame.Length;
+
+			Console.WriteLine("{0} {1} {2}", bsLength,pcapLength1, pcapLength2);
+
+			pcapFrame.Position = 0;
+			return pcapFrame;
 		}
 	}
 }
