@@ -49,7 +49,7 @@ namespace Peach.Core.Publishers.Can
 		{
 			get
 			{
-				lock (_capture)
+				lock (_lockCapturing)
 				{
 					return _capture.ToArray();
 				}
@@ -184,7 +184,7 @@ namespace Peach.Core.Publishers.Can
 
 		public void ClearCapture()
 		{
-			lock (_capture)
+			lock (_lockCapturing)
 			{
 				_capture.Clear();
 			}
@@ -214,7 +214,7 @@ namespace Peach.Core.Publishers.Can
 			_rxFrameQueue.Enqueue(msg);
 			if (_isCapturing)
 			{
-				lock (_capture)
+				lock (_lockCapturing)
 				{
 					_capture.Add(msg);
 				}
