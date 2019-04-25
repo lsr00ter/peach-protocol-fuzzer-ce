@@ -168,26 +168,96 @@ For all commands except configure, the following options are supported:
 
 == Integration Build
 
+=== Overview
 
+The integration build is performed via jenkins at http://jenkins.int.dejavusecurity.com
+The rules for the integration are codified in the `jenkins.groovy` file located in the root of the repository.
+The jenkins job `seeders/peach-pro` is configured to execute the groovy file,
+which will cause jenkins to generate the integration build project for peach-pro.
 
-== Current Repo's:
+If changes need to be made to the integration build steps, first modify `jenkins.groovy`
+then navigate to http://jenkins.int.dejavusecurity.com/job/seeders/job/peach-pro/ and click the 'Scan Project Now'.
+The integration build steps will be re-created with the corresponding changes.
 
-peach-pro:: Peach Professional Master
-peach-core::
-  INVISIBLE DO NOT DIRECTLY MODIFY.
-  This repo is mapped into peach-pro/core. All edits and changes should be made to the peach-pro repo.
-  Only Seth is allowed to migrate changes to peach-core.
-pits:: 
-  This repo is for all pit related work.  Contains Peach Pro Pits, internal pits and client pits.
-  
-epeach::
-  DEPRECATED. End of life with feature-14Q2 release.
-  Starting with feature-14Q3, make use of peach-pro repo.
+=== Release Artifacts
 
-peach::
-  master -- new repo layout with peach-core mapped to master/core
-  v3.1 -- sub-module of epeach. DEPRECATED.
+=== Build Triggers
 
+There are three different build triggers used by peach-pro.
+The details are described below.
+
+ci::
+  The continuous integration build is triggered with each commit to the peach-pro or pits repository.
+  When this build runs, the code is compiled with a buildtag of 0.0.0 and the Quick unit tests are run.
+  Release artifacts are not created with the CI build, and the compiled binaries are not preserved.
+
+nightly::
+  Every night the repository is checked for changes.
+  If changes are found, a complete integration is run.
+  The nightly integration build increments the version number, and compiles all the code.
+  After compilation, the Quick & Slow tests are run.
+  Finally, the release artifacts are generated (OVAs, Release Zips, etc).
+  The complete output of the build is preserved on the nas at `\\nas\builds\peach-pro\\{major}.{minor}\v{major}.{minor}.{build}`.
+ 
+manual::
+  The integration build can be manually run.
+  This is the *only* way to publish a build to the download site.
+  A manually triggered build works exactly as a nightly build with one small difference.
+  If no changes to the repository are detected, a manual build will still run.
+  A description of how to manually launch a build is described in the following section.
+
+=== Manually Launching
+
+To manually launch a build, navigate to
+http://jenkins.int.dejavusecurity.com/job/peach-pro/job/master/job/release/
+and click the "Build With Parameters" link.
+Modify any build parameters as desired and click the 'Build' button.
+The complete description of the build parameters are described below.
+
+config::
+  Default: `release` +
+   +
+  This parameter controls which build configuration (`debug` or `release`) to use when running the unit tests.
+
+include_tests::
+  Default: `Quick,Slow` +
+   +
+  This parameter controls which unit tests to execute when running the build.
+  Available options are: +
+  * `Quick,Slow` to run the quick and slow unit tests
+  * `Quick` to run only the quick unit tests
+  * `__NONE__` to not run any unit tests
+
+publish::
+  Default: `un-checked` +
+   +
+  This parameter controls if the build will be published to the download site.
+
+clean::
+  Default: `checked` +
+   +
+  This parameter is used to determine if the workspace should be cleaned on the build servers
+  prior to running the build.
+
+=== Project Layout
+
+All builders are located in the `peach-pro/{branch}` folder on Jenkins.
+For the latest v4.3 releases, the `peach-pro/master` folder is to be used.
+
+build_docs
+build_peach
+build_pits
+ci_peach
+ci_pits
+gump
+gump-prepare
+gump-run
+integration
+release
+test_peach_fast
+test_peach_slow
+test_pits_fast
+test_pits_slow
 
 == Submitting Pull Requests
 
@@ -208,18 +278,22 @@ accepted otherwise.
 
 Peach uses NLog for logging of debug/trace messages.
 
-Debug:: Debug messages should be used sparringly. Customers make use of --debug to identify issues in their pits. It's critical to keep this output sussinct, with only information needed by the end user displaying.
-Trace:: This is the log level that should be used for output mostly wanted by Peach developers or when diagnosing a possible problem, but not something the customer would want to always see.
+Debug::
+ Debug messages should be used sparringly.
+ Customers make use of --debug to identify issues in their pits.
+ It's critical to keep this output sussinct, with only information needed by the end user displaying.
+
+Trace::
+ This is the log level that should be used for output mostly wanted by Peach developers or when diagnosing a possible problem,
+ but not something the customer would want to always see.
 
 === Unit Tests
 
-All pull requests are required to have unit tests that provide reasonable coverage of all features.  NUnit is our unit testing
-framework.  Prior to submitting a pull request verify all Peach unit tests are passing.  If you have a question about a 
-unit test failure (is it expected or not) contact Seth or Frank on the Peach development team.
+All pull requests are required to have unit tests that provide reasonable coverage of all features.
+NUnit is our unit testing framework.
+Prior to submitting a pull request verify all Peach unit tests are passing. 
 
 === Documentation
 
-All shipping code features require product documentation. This could be new documentation for a fixup or similar being added
-or an update to existing documentation.  This should be co-ordinated with Mike and Richard.
-
-
+All shipping code features require product documentation.
+This could be new documentation for a fixup or similar being added or an update to existing documentation.
