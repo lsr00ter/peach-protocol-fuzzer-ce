@@ -185,6 +185,46 @@ The integration build steps will be re-created with the corresponding changes.
 
 === Release Artifacts
 
+Upon successful completion of the integration build, a set of release artifacts will be generated.
+These artifacts are saved on the nas, and if the build is to be published,
+all of the artifacts are rsynced to the Peach download site.
+
+The directory structure for the nas is the same as for the download site.
+Builds should will be stored in the folder `{major}.{minor}/v{major}.{minor}.{build}`.
+For example, build `4.3.200` will be saved to the folder `4.3/v4.3.200`.
+A description of the various build artifacts is described below.
+
+Release Manifest::
+  The release manifest is stored in `release.json`.  This file is used by the download site
+  to enable downloading of the release.  It contains the list of all pits, their corresponding zips, as well as the various peach release zips.
+
+Peach Zips::
+  These zips contain the actual peach fuzzer binaries.  There are 5 zips and they are named according to tbe buildtag and the architecture they support.
+  For build `4.3.200` the 5 files will be:
+  * peach-pro-4.3.200-linux_x86_64_release.zip
+  * peach-pro-4.3.200-linux_x86_release.zip
+  * peach-pro-4.3.200-osx_release.zip
+  * peach-pro-4.3.200-win_x64_release.zip
+  * peach-pro-4.3.200-win_x86_release.zip
+
+Peach SDK::
+  A single zip containing the sdk.  This zip supports all platforms and is an ancellary download to the binary.
+  For example, if the build is `v4.3.200`, the SDK zip will be named `peach-pro-4.3.200-sdk.zip`.
+
+Documentation::
+  While the documentation is included inside the release zips, a copy is included outside so users can easily download the files w/o having to get the entire release.
+  The pieces of documentation include:
+  * Client led trial (OVA) for ICS and network pits
+  * Hosted trial (AMI) for FileFormat, ICS, HealthCare and Network pits.
+  * User's Guide, Installation Guide and ChangeLog
+
+Trial OVA::
+  The target OVA for Peach trials that contains pre-instaled software intended to be used as the target of peach fuzzer.
+  This virtual machine contains target software, and the Peach Agent, but not Peach Fuzzer.
+
+Local License Server::
+  The local license server for linux and windows.
+
 === Build Triggers
 
 There are three different build triggers used by peach-pro.
