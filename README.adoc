@@ -207,6 +207,9 @@ Peach Zips::
   * peach-pro-4.3.200-win_x64_release.zip
   * peach-pro-4.3.200-win_x86_release.zip
 
+Peach PITs::
+  The `pits/` subfolder contains a zip for each pit.  The `pits/datasheets/` subfolder contains the PDF datasheets for all the pits.
+
 Peach SDK::
   A single zip containing the sdk.  This zip supports all platforms and is an ancellary download to the binary.
   For example, if the build is `v4.3.200`, the SDK zip will be named `peach-pro-4.3.200-sdk.zip`.
