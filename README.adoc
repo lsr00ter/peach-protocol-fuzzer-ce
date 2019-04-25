@@ -45,10 +45,14 @@ Peach for various platforms and architectures.
 
 Peach uses 11 different build variants:
 
-Windows:: `win_x86_debug` `win_x86_release` `win_x64_debug` `win_x64_release`
-Linux:: `linux_x86_debug` `linux_x86_release` `linux_x86_64_debug` `linux_x86_64_release`
-OSX:: `osx_debug` `osx_release`
-Documentation:: `doc`
+Windows::
+  `win_x86_debug` `win_x86_release` `win_x64_debug` `win_x64_release`
+Linux::
+  `linux_x86_debug` `linux_x86_release` `linux_x86_64_debug` `linux_x86_64_release`
+OSX::
+  `osx_debug` `osx_release`
+Documentation::
+  `doc`
 
 Waf builds out of tree, meaning the intermediate files and output
 binaries are placed in a different directory than the source code.
@@ -186,7 +190,7 @@ The integration build steps will be re-created with the corresponding changes.
 There are three different build triggers used by peach-pro.
 The details are described below.
 
-ci::
+ci_peach & ci_pits::
   The continuous integration build is triggered with each commit to the peach-pro or pits repository.
   When this build runs, the code is compiled with a buildtag of 0.0.0 and the Quick unit tests are run.
   Release artifacts are not created with the CI build, and the compiled binaries are not preserved.
@@ -217,7 +221,9 @@ The complete description of the build parameters are described below.
 config::
   Default: `release` +
    +
-  This parameter controls which build configuration (`debug` or `release`) to use when running the unit tests.
+  This parameter controls which build configuration (`debug` or `release`) to use when running the unit tests. +
+   +
+  If the `release` configuration is specified, the release artifacts will be generated.
 
 include_tests::
   Default: `Quick,Slow` +
@@ -244,20 +250,70 @@ clean::
 All builders are located in the `peach-pro/{branch}` folder on Jenkins.
 For the latest v4.3 releases, the `peach-pro/master` folder is to be used.
 
-build_docs
-build_peach
-build_pits
-ci_peach
-ci_pits
-gump
-gump-prepare
-gump-run
-integration
-release
-test_peach_fast
-test_peach_slow
-test_pits_fast
-test_pits_slow
+build_docs::
+  This job compiles the documentation via the waf doc variant.
+
+build_peach::
+  This job compiles the Peach source code.
+  There are three configurations: windows, linux and OSX.
+  Each job configuration compiles the 32bit and 64bit builds for both debug and release.
+  
+build_pits::
+  After the `build_peach` job completes, this job uses the resulting artifacts to compile the pits repository.
+  
+ci_peach::
+  This job monitors for changes to the peach-pro repository and triggers the integration build after each commit.
+  The integration build is triggered in the `debug` configuration with buildtag `0.0.0`.
+
+ci_pits::
+  This job monitors for changes to the pits repository and triggers the integration build after each commit.
+  The integration build is triggered in the `debug` configuration with buildtag `0.0.0`.
+
+gump::
+  Gump is the integration test environment for the pits.
+  The gump job triggers the downstream jobs: gump-prepare and gump-ruin. +
+   +
+  NOTE: This builder is disabled in the current jenkins configuration.
+  
+gump-prepare::
+  This job performs all the preperation for running the actual gump tests. +
+   +
+  NOTE: This builder is disabled in the current jenkins configuration.
+
+gump-run::
+  This job has a configuration for each pit.
+  The integration tests are run in parallel across all gump build nodes. +
+   +
+  NOTE: This builder is disabled in the current jenkins configuration.
+
+integration::
+  This job performs the main integration build.
+  It compiles all the code and runs all the tests.
+  If run in the release configuration, it will produce the release artifacts.
+  The release artifacts include the trial OVA and AMI, as well as the
+  zips of Peach and the SDK that get published to the download site. +
+   +
+  To generate the release zips, a script is run to inject the documentation into
+  the zips for each peach build variant.  This allows the docs to be built once
+  while being added to the windows,linux and osx release zips.
+  The release phase also produces the SDK zip, which is just everything contained in the `sdk` folder of the repo. +
+   +
+  If the publish parameter is true, all the artifacts are rsynced to the builds folder on the download site.
+  
+release::
+  This is the main nightly build as well as the job that is manually started when a published build should be made.
+
+test_peach_fast::
+  This job runs the Quick unit tests.  The job has 5 configurations: osx, win-x86, win-64, linux-x86 and linux-x86_64.
+
+test_peach_slow::
+  This job runs the Quick & Slow unit tests.  The job has 5 configurations: osx, win-x86, win-64, linux-x86 and linux-x86_64.
+
+test_pits_fast::
+  This job runs the fast pit tests.  There is only a single configuration for the pit tests.
+
+test_pits_slow::
+  This job runs the fast and slow pit tests.  There is only a single configuration for the pit tests.
 
 == Submitting Pull Requests
 
