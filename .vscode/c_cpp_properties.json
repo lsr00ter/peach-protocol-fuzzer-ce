@@ -1,0 +1,53 @@
+{
+    "configurations": [
+        {
+            "name": "Win64",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-msvc-windows/source/include/pin",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-msvc-windows/source/include/pin/gen",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-msvc-windows/extras/components/include",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-msvc-windows/extras/xed-intel64/include/xed",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-msvc-windows/extras/crt/include",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-msvc-windows/extras/crt/include/kernel/uapi"
+            ],
+            "defines": [
+                "TARGET_IA32E",
+                "HOST_IA32E",
+                "TARGET_WINDOWS",
+                "__PIN__=1",
+                "PIN_CRT=1",
+                "_WIN32",
+                "_MSC_VER=1900",
+                "__INTELLISENSE__"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "c++14",
+            "intelliSenseMode": "msvc-x64"
+        },
+        {
+            "name": "Linux64",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-gcc-linux/source/include/pin",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-gcc-linux/source/include/pin/gen",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-gcc-linux/extras/components/include",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-gcc-linux/extras/xed-intel64/include/xed",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-gcc-linux/extras/crt/include",
+                "${workspaceFolder}/3rdParty/pin/pin-3.19-98425-gcc-linux/extras/crt/include/kernel/uapi"
+            ],
+            "defines": [
+                "TARGET_IA32E",
+                "HOST_IA32E",
+                "TARGET_LINUX",
+                "__PIN__=1",
+                "PIN_CRT=1",
+                "__GNUC__=4"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "c++14",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}

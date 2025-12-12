@@ -61,8 +61,7 @@ def prepare(conf):
 				j(pin, 'extras', 'xed-ia32', 'lib'),
 			],
 			'STLIB'     : [
-				'pin', 'xed', 'pinvm', 'pincrt', 'm-static',
-				'c-static', 'os-apis', 'ntdll-32'
+				'pin', 'xed', 'pincrt'
 			],
 			'DEFINES'   : [
 				'TARGET_WINDOWS', 'BIGARRAY_MULTIPLIER=1',
@@ -113,8 +112,7 @@ def prepare(conf):
 				j(pin, 'extras', 'xed-intel64', 'lib'),
 			],
 			'STLIB'     : [
-				'pin', 'xed', 'pinvm', 'pincrt', 'm-static',
-				'c-static', 'os-apis', 'ntdll-64'
+				'pin', 'xed', 'pincrt'
 			],
 			'DEFINES'   : [
 				'TARGET_WINDOWS', 'BIGARRAY_MULTIPLIER=1',

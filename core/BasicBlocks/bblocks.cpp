@@ -37,6 +37,8 @@
 
 #define DBG(x) do { if (KnobDebug) fileDbg.Dbg x; } while (0)
 
+#define STATIC_ASSERT(expr) typedef char __static_assert[expr ? 1 : -1] __attribute__((__unused__));
+
 
 class NonCopyable
 {
